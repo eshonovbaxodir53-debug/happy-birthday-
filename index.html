@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Днём Рождения!</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:linear-gradient(135deg,#ff7eb3,#ff758c,#ff9770);
+    overflow:hidden;
+}
+
+.card{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    color:white;
+    width:90%;
+    max-width:500px;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+    animation:fadeIn 1.5s ease;
+}
+
+h1{
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:20px;
+    line-height:1.6;
+}
+
+button{
+    margin-top:25px;
+    padding:15px 30px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4d6d;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+.balloon{
+    position:absolute;
+    bottom:-150px;
+    width:60px;
+    animation:float 10s linear infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0);
+    }
+    100%{
+        transform:translateY(-120vh);
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+    <h1>🎉 С Днём Рождения! 🎂</h1>
+
+    <p>
+        Желаю счастья, здоровья, исполнения всех мечт,
+        ярких моментов, настоящих друзей и огромной удачи!
+        Пусть каждый день приносит радость и улыбки. ❤️
+    </p>
+
+    <button onclick="showMessage()">
+        🎁 Нажми на подарок
+    </button>
+</div>
+
+<script>
+function showMessage(){
+    alert("🎊 Пусть этот год станет самым счастливым! С Днём Рождения! 🎉");
+}
+
+// Шарики
+const colors=["🎈","🎉","✨","🎊"];
+
+setInterval(()=>{
+    const b=document.createElement("div");
+    b.className="balloon";
+    b.innerHTML=colors[Math.floor(Math.random()*colors.length)];
+    b.style.left=Math.random()*100+"vw";
+    b.style.fontSize=(30+Math.random()*30)+"px";
+    b.style.animationDuration=(6+Math.random()*6)+"s";
+    document.body.appendChild(b);
+
+    setTimeout(()=>{
+        b.remove();
+    },12000);
+},400);
+</script>
+
+</body>
+</html>
